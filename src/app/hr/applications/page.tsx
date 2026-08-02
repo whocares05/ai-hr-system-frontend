@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { 
-  Users, Search, Filter, Sparkles, FileText, Download, 
-  MessageSquare, X, CheckCircle2, AlertTriangle, ChevronRight, 
+import {
+  Users, Search, Filter, Sparkles, FileText, Download,
+  MessageSquare, X, CheckCircle2, AlertTriangle, ChevronRight,
   GraduationCap, Briefcase, Award, AlertCircle, RefreshCw, Send
 } from "lucide-react";
 import api from "@/lib/api";
@@ -170,8 +170,9 @@ export default function HRApplicationsPage() {
   };
 
   const handleDownloadCv = (appId: number) => {
-    const token = localStorage.getItem("hr_token");
-    window.open(`${api.defaults.baseURL}/api/applications/${appId}/cv?token=${token}`, "_blank");
+    const token = localStorage.getItem("hr_token") || "";
+    const baseUrl = api.defaults.baseURL || "http://127.0.0.1:8000";
+    window.open(`${baseUrl}/api/applications/${appId}/cv?token=${token}`, "_blank");
   };
 
   const statuses = [
@@ -180,7 +181,7 @@ export default function HRApplicationsPage() {
 
   return (
     <div className="space-y-8">
-      
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
@@ -193,7 +194,7 @@ export default function HRApplicationsPage() {
 
       <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-slate-800 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          
+
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             <input
@@ -264,15 +265,14 @@ export default function HRApplicationsPage() {
                   <select
                     value={app.status}
                     onChange={(e) => handleStatusChange(app.id, e.target.value)}
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${
-                      app.status === "Hired" || app.status === "Selected"
+                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${app.status === "Hired" || app.status === "Selected"
                         ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                         : app.status === "AI Shortlisted"
-                        ? "bg-purple-500/10 text-purple-400 border-purple-500/30"
-                        : app.status === "Rejected"
-                        ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
-                        : "bg-indigo-500/10 text-indigo-300 border-indigo-500/30"
-                    }`}
+                          ? "bg-purple-500/10 text-purple-400 border-purple-500/30"
+                          : app.status === "Rejected"
+                            ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
+                            : "bg-indigo-500/10 text-indigo-300 border-indigo-500/30"
+                      }`}
                   >
                     {statuses.map((s) => (
                       <option key={s} value={s} className="bg-slate-900 text-slate-100">{s}</option>
@@ -330,7 +330,7 @@ export default function HRApplicationsPage() {
                 <tbody className="divide-y divide-slate-800/60">
                   {applications.map((app) => (
                     <tr key={app.id} className="hover:bg-slate-800/40 transition">
-                      
+
                       <td className="px-6 py-4">
                         <div>
                           <div className="font-bold text-white text-base">{app.full_name}</div>
@@ -363,15 +363,14 @@ export default function HRApplicationsPage() {
                         <select
                           value={app.status}
                           onChange={(e) => handleStatusChange(app.id, e.target.value)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-                            app.status === "Hired" || app.status === "Selected"
+                          className={`px-3 py-1 rounded-full text-xs font-semibold border ${app.status === "Hired" || app.status === "Selected"
                               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                               : app.status === "AI Shortlisted"
-                              ? "bg-purple-500/10 text-purple-400 border-purple-500/30"
-                              : app.status === "Rejected"
-                              ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
-                              : "bg-indigo-500/10 text-indigo-300 border-indigo-500/30"
-                          }`}
+                                ? "bg-purple-500/10 text-purple-400 border-purple-500/30"
+                                : app.status === "Rejected"
+                                  ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
+                                  : "bg-indigo-500/10 text-indigo-300 border-indigo-500/30"
+                            }`}
                         >
                           {statuses.map((s) => (
                             <option key={s} value={s} className="bg-slate-900 text-slate-100">{s}</option>
@@ -400,7 +399,7 @@ export default function HRApplicationsPage() {
       {selectedApp && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end p-0 sm:p-4">
           <div className="bg-slate-950 border-l sm:border border-slate-800 max-w-3xl w-full h-full sm:h-auto sm:max-h-[92vh] sm:rounded-3xl overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 shadow-2xl flex flex-col">
-            
+
             <div className="flex items-center justify-between border-b border-slate-800 p-4 sm:p-6 bg-slate-900">
               <div>
                 <span className="text-xs uppercase font-semibold text-indigo-400 tracking-wider">Candidate Profile</span>
@@ -430,7 +429,7 @@ export default function HRApplicationsPage() {
 
               {selectedApp.latest_ai_result ? (
                 <div className="space-y-4 text-xs">
-                  
+
                   <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950/80 border border-slate-800">
                     <div className="text-center px-4 py-2 bg-purple-900/60 rounded-xl border border-purple-700 w-full sm:w-auto">
                       <div className="text-2xl font-black text-purple-200">{selectedApp.latest_ai_result.match_score}%</div>
@@ -497,7 +496,7 @@ export default function HRApplicationsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-800">
-              
+
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
                 <span className="font-bold text-white text-sm flex items-center gap-1.5">
                   <Briefcase className="w-4 h-4 text-indigo-400" />
@@ -521,7 +520,7 @@ export default function HRApplicationsPage() {
                 <div><span className="text-slate-500">Available Date:</span> <p className="font-semibold text-slate-200">{selectedApp.available_joining_date}</p></div>
               </div>
 
-                <div className="space-y-4">
+              <div className="space-y-4">
                 <span className="font-bold text-white flex items-center gap-1.5 text-xs">
                   <GraduationCap className="w-4 h-4 text-indigo-400" />
                   Submitted Education Records ({selectedApp.education_records.length})
@@ -538,7 +537,7 @@ export default function HRApplicationsPage() {
 
             </div>
 
-              <div className="space-y-4 pt-4 border-t border-slate-800">
+            <div className="space-y-4 pt-4 border-t border-slate-800">
               <span className="font-bold text-white flex items-center gap-1.5 text-sm">
                 <MessageSquare className="w-4 h-4 text-indigo-400" />
                 HR Internal Notes ({selectedApp.notes.length})
