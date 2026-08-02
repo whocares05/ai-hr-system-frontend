@@ -10,7 +10,6 @@ Modern React & Next.js 15 Web Application providing candidate application portal
 - **UI & Styling**: React 19, Tailwind CSS v4, Glassmorphism design system
 - **Icons**: `lucide-react`
 - **HTTP Client**: `axios` with interceptors for JWT auth header management
-- **Deployment Platform**: Vercel (100% Free Tier)
 
 ---
 
@@ -68,28 +67,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## Production Deployment (100% Free on Vercel)
-
-### Step 1: Push Frontend Folder to GitHub
-You can push the `frontend/` folder directly to its own GitHub repository.
-
-### Step 2: Deploy on Vercel
-1. Go to [Vercel New Project](https://vercel.com/new).
-2. Select your GitHub repository.
-3. Configure the deployment settings:
-   - **Framework Preset**: `Next.js`
-   - **Root Directory**: `frontend` *(or leave `/` if repository contains only frontend files)*
-   - **Build Command**: `npm run build`
-4. Add **Environment Variable**:
-   - Name: `NEXT_PUBLIC_API_URL`
-   - Value: `https://your-backend.onrender.com` *(Your deployed live backend API URL)*
-5. Click **Deploy**. Vercel will build your web application in ~1 minute and assign a free HTTPS URL (e.g. `https://your-app.vercel.app`).
-
----
-
 ## Build Verification Command
 
-To test a production build locally before uploading:
+To test a production build locally:
 ```bash
 npm run build
 ```
