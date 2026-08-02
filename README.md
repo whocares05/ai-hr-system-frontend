@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI-Powered Recruitment Portal - Frontend UI
 
-## Getting Started
+Modern React & Next.js 15 Web Application providing candidate application portals, job listings, interactive HR applicant tracking dashboards, and AI shortlisting insights.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Technical Features
+
+- **Framework**: Next.js 15 (App Router, Turbopack)
+- **UI & Styling**: React 19, Tailwind CSS v4, Glassmorphism design system
+- **Icons**: `lucide-react`
+- **HTTP Client**: `axios` with interceptors for JWT auth header management
+- **Deployment Platform**: Vercel (100% Free Tier)
+
+---
+
+## Directory Structure
+
+```
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── hr/              # HR Portal Pages (login, dashboard, jobs, applications)
+│   │   ├── jobs/            # Candidate Application Page (`[id]/apply`)
+│   │   ├── layout.tsx       # Root Layout with Navigation Header & Theme
+│   │   └── page.tsx         # Public Careers / Job Openings Page
+│   ├── components/      # Shared Navbar & UI Components
+│   └── lib/             # Axios API client setup (`api.ts`)
+├── .env.example         # Environment Variables Template
+├── .gitignore           # Git ignore rules for node_modules & build artifacts
+├── next.config.ts       # Next.js configuration
+├── package.json         # Dependencies & scripts
+└── tsconfig.json        # TypeScript configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup Instructions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Prerequisites
+- Node.js 18.17+ or 20+ installed
+- `npm` or `yarn`
 
-## Learn More
+### 2. Install Dependencies
+```bash
+# Navigate to frontend directory
+cd frontend
 
-To learn more about Next.js, take a look at the following resources:
+# Install package dependencies
+npm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Configure Environment Variables
+Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
+Set the API backend URL:
+```env
+NEXT_PUBLIC_API_URL="http://127.0.0.1:8000"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Production Deployment (100% Free on Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Step 1: Push Frontend Folder to GitHub
+You can push the `frontend/` folder directly to its own GitHub repository.
+
+### Step 2: Deploy on Vercel
+1. Go to [Vercel New Project](https://vercel.com/new).
+2. Select your GitHub repository.
+3. Configure the deployment settings:
+   - **Framework Preset**: `Next.js`
+   - **Root Directory**: `frontend` *(or leave `/` if repository contains only frontend files)*
+   - **Build Command**: `npm run build`
+4. Add **Environment Variable**:
+   - Name: `NEXT_PUBLIC_API_URL`
+   - Value: `https://your-backend.onrender.com` *(Your deployed live backend API URL)*
+5. Click **Deploy**. Vercel will build your web application in ~1 minute and assign a free HTTPS URL (e.g. `https://your-app.vercel.app`).
+
+---
+
+## Build Verification Command
+
+To test a production build locally before uploading:
+```bash
+npm run build
+```
